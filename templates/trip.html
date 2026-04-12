@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>🧠 AI Trip Planner</h1>
+
+<form method="POST">
+    <input name="query" placeholder="Plan trip (e.g. Paris for 5 days)" required>
+    <button>Generate Trip</button>
+</form>
+
+{% if error %}
+<div class="card">
+    <p>{{ error }}</p>
+</div>
+{% endif %}
+
+{% if result %}
+<div class="card">
+    <h3>Your Plan:</h3>
+    {% if weather %}
+    <p>🌤️ Weather: {{ weather }}</p>
+    {% endif %}
+    <p>{{ result }}</p>
+</div>
+{% endif %}
+
+{% endblock %}

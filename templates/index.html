@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="hero reveal">
+    <div class="hero-badge">Trusted by modern travelers</div>
+    <h1 class="title">Plan smarter trips with your personal AI travel copilot</h1>
+    <p class="subtitle">Get itineraries, hotels, food spots, and routes in one elegant workspace.</p>
+
+    <div class="hero-actions">
+        <a href="{{ url_for('main.chat') }}" class="btn">Start Planning</a>
+        <a href="{{ url_for('main.booking') }}" class="btn-outline">Explore Hotels</a>
+    </div>
+
+    <div class="hero-stats">
+        <div class="stat-pill">
+            <strong>50+</strong>
+            <span>Destinations</span>
+        </div>
+        <div class="stat-pill">
+            <strong>24/7</strong>
+            <span>AI Guidance</span>
+        </div>
+        <div class="stat-pill">
+            <strong>Fast</strong>
+            <span>One-click planning</span>
+        </div>
+    </div>
+</section>
+
+<section class="section reveal">
+    <div class="section-head">
+        <h2 class="section-title">Popular destinations</h2>
+        <p class="section-subtitle">Choose a city to instantly generate a travel-ready plan.</p>
+    </div>
+
+    <div class="cards">
+
+        <form action="{{ url_for('main.trip') }}" method="POST">
+            <input type="hidden" name="query" value="Trip to Paris for 5 days">
+            <button class="travel-card" type="submit">
+                <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34" alt="Paris">
+                <div class="travel-card-body">
+                    <h3>Paris</h3>
+                    <p>Art, cafés, and iconic neighborhoods.</p>
+                </div>
+            </button>
+        </form>
+
+        <form action="{{ url_for('main.trip') }}" method="POST">
+            <input type="hidden" name="query" value="Trip to Bali for 5 days">
+            <button class="travel-card" type="submit">
+                <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e" alt="Bali">
+                <div class="travel-card-body">
+                    <h3>Bali</h3>
+                    <p>Beaches, wellness, and island vibes.</p>
+                </div>
+            </button>
+        </form>
+
+        <form action="{{ url_for('main.trip') }}" method="POST">
+            <input type="hidden" name="query" value="Trip to New York for 5 days">
+            <button class="travel-card" type="submit">
+                <img src="https://images.unsplash.com/photo-1490578474895-699cd4e2cf59" alt="New York">
+                <div class="travel-card-body">
+                    <h3>New York</h3>
+                    <p>Skyline energy and culture-packed days.</p>
+                </div>
+            </button>
+        </form>
+
+        <form action="{{ url_for('main.trip') }}" method="POST">
+            <input type="hidden" name="query" value="Trip to Tokyo for 5 days">
+            <button class="travel-card" type="submit">
+                <img src="https://images.unsplash.com/photo-1526483360412-f4dbaf036963" alt="Tokyo">
+                <div class="travel-card-body">
+                    <h3>Tokyo</h3>
+                    <p>Futuristic city life with timeless traditions.</p>
+                </div>
+            </button>
+        </form>
+
+    </div>
+</section>
+
+{% endblock %}

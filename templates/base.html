@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Travel</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script defer src="{{ url_for('static', filename='script.js') }}"></script>
+</head>
+
+<body>
+
+<nav class="navbar" aria-label="Main navigation">
+    <a class="brand" href="{{ url_for('main.home') }}" aria-label="TravelAI home">
+        <span class="brand-icon">🌍</span>
+        <span class="brand-text">
+            <strong>TravelAI</strong>
+            <small>Journey OS</small>
+        </span>
+    </a>
+
+    <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark/light theme">
+        <span class="theme-icon">☀️</span>
+    </button>
+
+    <button class="menu-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Toggle navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <div class="nav-links" id="main-nav">
+        <a href="{{ url_for('main.chat') }}" class="nav-link {% if request.path == '/chat' %}active{% endif %}">Chat</a>
+        <a href="{{ url_for('main.trip') }}" class="nav-link {% if request.path == '/trip' %}active{% endif %}">Trip</a>
+        <a href="{{ url_for('main.booking') }}" class="nav-link {% if request.path == '/booking' %}active{% endif %}">Hotels</a>
+        <a href="{{ url_for('main.food') }}" class="nav-link {% if request.path == '/food' %}active{% endif %}">Food</a>
+        <a href="{{ url_for('main.route_map') }}" class="nav-link {% if request.path == '/map' %}active{% endif %}">Map</a>
+        <a href="{{ url_for('main.itinerary') }}" class="nav-link {% if request.path == '/itinerary' %}active{% endif %}">Itinerary</a>
+        {% if session.get('username') %}
+        <span class="nav-user">👤 {{ session.get('username') }}</span>
+        <a href="{{ url_for('main.logout') }}" class="nav-link">Logout</a>
+        {% else %}
+        <a href="{{ url_for('main.login') }}" class="nav-link {% if request.path == '/login' %}active{% endif %}">Login</a>
+        <a href="{{ url_for('main.signup') }}" class="nav-link {% if request.path == '/signup' %}active{% endif %}">Sign up</a>
+        {% endif %}
+        <a href="{{ url_for('main.trip') }}" class="nav-cta">Plan Trip</a>
+    </div>
+</nav>
+
+<div class="page">
+    {% block content %}{% endblock %}
+</div>
+
+</body>
+</html>

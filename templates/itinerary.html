@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="section reveal">
+<div class="section-head">
+    <p class="eyebrow">Plan Builder</p>
+    <h1>🗓️ Itinerary Generator</h1>
+    <p class="section-subtitle">Choose budget and style for a more tailored plan.</p>
+</div>
+
+<form method="POST" class="search-box card">
+	<input name="destination" value="{{ destination }}" placeholder="Enter destination" required>
+
+	<select name="budget" aria-label="Budget preference">
+		<option value="" {% if not budget %}selected{% endif %}>Any budget</option>
+		<option value="budget" {% if budget == 'budget' %}selected{% endif %}>Budget</option>
+		<option value="mid" {% if budget in ['mid', 'medium'] %}selected{% endif %}>Mid-range</option>
+		<option value="luxury" {% if budget == 'luxury' %}selected{% endif %}>Luxury</option>
+	</select>
+
+	<select name="style" aria-label="Travel style preference">
+		<option value="" {% if not style %}selected{% endif %}>Any style</option>
+		<option value="solo" {% if style == 'solo' %}selected{% endif %}>Solo</option>
+		<option value="family" {% if style == 'family' %}selected{% endif %}>Family</option>
+		<option value="romantic" {% if style == 'romantic' %}selected{% endif %}>Romantic</option>
+		<option value="adventure" {% if style == 'adventure' %}selected{% endif %}>Adventure</option>
+		<option value="business" {% if style == 'business' %}selected{% endif %}>Business</option>
+		<option value="beach" {% if style == 'beach' %}selected{% endif %}>Beach</option>
+		<option value="cultural" {% if style == 'cultural' %}selected{% endif %}>Cultural</option>
+		<option value="luxury" {% if style == 'luxury' %}selected{% endif %}>Luxury</option>
+	</select>
+
+	<button>Generate Itinerary</button>
+</form>
+
+{% if error %}
+<div class="card">
+	<p>{{ error }}</p>
+</div>
+{% endif %}
+
+{% if plan %}
+<div class="card">
+	<h3>{{ destination }} Plan</h3>
+	{% for item in plan %}
+	<p>{{ item }}</p>
+	{% endfor %}
+</div>
+{% endif %}
+
+</section>
+
+{% endblock %}

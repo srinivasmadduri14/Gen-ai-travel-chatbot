@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>📝 Create Account</h1>
+
+<form method="POST" class="search-box">
+    <input name="username" placeholder="Choose username" required>
+    <input name="password" type="password" placeholder="Choose password" required>
+    <button type="submit">Sign up</button>
+</form>
+
+{% if error %}
+<div class="card">
+    <p>{{ error }}</p>
+</div>
+{% endif %}
+
+{% endblock %}

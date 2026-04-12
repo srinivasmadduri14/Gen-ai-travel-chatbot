@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="chat-shell reveal">
+    <div class="chat-header card">
+        <div>
+            <p class="eyebrow">Travel Concierge</p>
+            <h1>AI Travel Assistant</h1>
+            <p class="muted">Ask for destinations, day plans, budgets, and hidden gems.</p>
+        </div>
+        <a class="btn-outline" href="{{ url_for('main.chat', clear=1) }}">Clear Chat</a>
+    </div>
+
+    <div class="chat-stream" id="chat-stream">
+        {% if not history %}
+        <div class="chat-empty card">
+            <p>👋 Ask me about destinations, budgets, day-wise itineraries, hidden gems, and travel hacks.</p>
+            <p>Try: <strong>"Plan a 4-day budget trip to Bali in July"</strong></p>
+        </div>
+        {% endif %}
+
+        {% for item in history %}
+        <div class="msg-row {{ 'user-row' if item.role == 'user' else 'assistant-row' }}">
+            <div class="msg-bubble {{ 'user-bubble' if item.role == 'user' else 'assistant-bubble' }}">
+                <p class="msg-role">{{ 'You' if item.role == 'user' else 'Travel AI' }}</p>
+                <p>{{ item.content }}</p>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <form method="POST" class="chat-composer" id="chat-composer">
+        <input name="message" value="{{ user_message }}" placeholder="Ask travel questions..." maxlength="500" required>
+        <button type="submit" id="chat-send">Send</button>
+    </form>
+
+    {% if error %}
+    <div class="card">
+        <p>{{ error }}</p>
+    </div>
+    {% endif %}
+</section>
+
+{% endblock %}

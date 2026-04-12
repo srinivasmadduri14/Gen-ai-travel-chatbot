@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="section reveal booking-shell">
+    <div class="section-head booking-hero">
+        <p class="eyebrow">Stay Discovery</p>
+        <h1>Find real hotels in any city</h1>
+        <p class="section-subtitle">Live search powered by OpenStreetMap data. Fast, clean, and travel-ready.</p>
+    </div>
+
+    <form method="POST" action="{{ url_for('main.booking') }}" class="booking-search card" id="hotel-search-form">
+        <div class="booking-search-row">
+            <input name="city" value="{{ city }}" placeholder="Search hotels in any city…" required>
+            <button type="submit" id="hotel-search-btn">Search</button>
+        </div>
+
+        <div class="hotel-loading" id="hotel-loading" hidden>
+            <span class="loading-spinner" aria-hidden="true"></span>
+            <span>Searching real hotels…</span>
+        </div>
+    </form>
+
+    {% if search_status %}
+    <div class="card hotel-status-card">
+        <p>{{ search_status }}</p>
+        {% if booking_debug and search_meta %}
+        <p class="hotel-debug-line">
+            debug: cache={{ search_meta.cache_backend or 'unknown' }}, source={{ search_meta.source or 'n/a' }}, cached={{ 'yes' if search_meta.from_cache else 'no' }}
+        </p>
+        {% endif %}
+    </div>
+    {% endif %}
+
+    {% if city %}
+    <p class="result-copy">Showing stays for <strong>{{ city }}</strong></p>
+    {% endif %}
+
+    <div class="hotel-grid">
+
+    {% for h in hotels %}
+    <article class="hotel-card modern-hotel-card">
+        <img src="{{ h.image }}" alt="{{ h.name }}" loading="lazy">
+        <div class="hotel-card-content">
+            <div class="hotel-top-line">
+                <h3>{{ h.name }}</h3>
+                <span class="hotel-rating">⭐ {{ h.rating }}</span>
+            </div>
+            <p class="hotel-location">📍 {{ h.location or h.city }}</p>
+            {% if h.coordinates %}
+            <p class="hotel-coords">{{ h.coordinates.lat }}, {{ h.coordinates.lon }}</p>
+            {% endif %}
+            <div class="hotel-bottom-line">
+                <p class="hotel-price">₹{{ h.price }} <span>/ night</span></p>
+                <div class="hotel-actions">
+                    {% if h.coordinates %}
+                    <a
+                        class="map-now-btn"
+                        href="https://www.openstreetmap.org/?mlat={{ h.coordinates.lat }}&mlon={{ h.coordinates.lon }}#map=16/{{ h.coordinates.lat }}/{{ h.coordinates.lon }}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >View on Map</a>
+                    {% endif %}
+                    <button type="button" class="book-now-btn">Book Now</button>
+                </div>
+            </div>
+            <p class="hotel-trust-note">
+                {{ h.data_source }} • price {{ h.price_source }} • rating {{ h.rating_source }}
+            </p>
+        </div>
+    </article>
+    {% endfor %}
+
+    {% if city and not hotels %}
+    <div class="card hotel-empty-state">
+        <h3>No hotels found</h3>
+        <p>We couldn’t find stays in <strong>{{ city }}</strong>. Try a nearby city or different spelling.</p>
+    </div>
+    {% endif %}
+
+    </div>
+</section>
+
+<script>
+    (function () {
+        const form = document.getElementById("hotel-search-form");
+        const loading = document.getElementById("hotel-loading");
+        const searchButton = document.getElementById("hotel-search-btn");
+
+        if (!form || !loading || !searchButton) {
+            return;
+        }
+
+        form.addEventListener("submit", () => {
+            loading.hidden = false;
+            searchButton.disabled = true;
+            searchButton.textContent = "Searching...";
+        });
+    })();
+</script>
+
+{% endblock %}
